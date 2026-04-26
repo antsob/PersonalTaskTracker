@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="https://jsdelivr.net">
+</head>
+<body class="container mt-5">
+    <h1>Список дел</h1>
+    <form action="/add" method="post" class="mb-3">
+        <input type="text" name="title" placeholder="Что нужно сделать?" required>
+        <input type="text" name="description" placeholder="Описание (необязательно)">
+        <button type="submit" class="btn btn-primary">Добавить</button>
+    </form>
+    <ul class="list-group">
+        {% for task in tasks %}
+        <li class="list-group-item d-flex justify-content-between">
+            {{ task.title }}
+            <a href="/delete/{{ task.id }}" class="btn btn-danger btn-sm">Удалить</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
